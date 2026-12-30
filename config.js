@@ -49,7 +49,7 @@ window.SITE = {
     [
       "March 2025 – Present",
       "Senior Interior Designer, Shape Design Studio",
-      "Leading residential & commercial interior projects from concept to execution. Managing client meetings, developing layouts and mood boards, creating 3D visualisations and coordinating with vendors and site teams with materials selction."
+      "Leading residential & commercial interior projects from concept to execution. Managing client meetings, developing layouts and mood boards, creating 3D visualisations and coordinating with vendors and site teams with materials selection."
     ],
     [
       "January 2025 – February 2025",
