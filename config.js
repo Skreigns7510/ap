@@ -35,15 +35,15 @@ window.SITE = {
   ],
 
   stats: [
-    ["2", "Years of experience"],
-    ["10", "Projects completed"],
-    ["5", "Cities worked in"]
+    ["2+", "Years of experience"],
+    ["10+", "Projects completed"],
+    ["5+", "Cities worked in"]
   ],
 
   timeline: [
     [
       "March 2025 – Present",
-      "Freelance Interior Designer",
+      "Freelance Interior Designer, Indore",
       "Working independently on residential and commercial interior projects, from initial concepts to final execution. Handling client consultations, space planning, mood boards, 3D visualisations, material selection and coordination with vendors and site teams."
     ],
     [

@@ -1,15 +1,98 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Interior Designer</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
-<header><a href="#home" data-s="name"></a><nav><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
-<main id="main">
-<section id="home"><video id="hv" autoplay muted loop playsinline></video><div class="hero"><h1 data-s="name"></h1><hr><h2>Interior Designer</h2><p>Thoughtful spaces. Considered details.</p><a class="btn wa">Chat on WhatsApp ↗</a></div><div class="foot"><span>Scroll</span><button id="pause">Pause walkthrough</button><span data-s="location"></span></div></section>
-<div class="marquee words" aria-hidden="true"><div id="words"></div></div>
-<section id="work" class="pad"><p class="small" id="count"></p><h2>Selected work</h2><div id="grid"></div></section>
-<section id="about" class="pad"><h2 class="big">Behind<br>the spaces</h2><div class="about"><img id="portrait" alt=""><div><p class="lead" data-s="about"></p><p data-s="approach"></p><ul id="expertise"></ul><div id="stats"></div></div></div></section>
-<section id="experience" class="pad"><h2>Experience</h2><div id="jobs"></div><h3>Education</h3><div id="edu"></div><h3>Achievements</h3><div id="awards"></div></section>
-<section class="marquee"><p class="small">Software stack</p><div id="soft"></div></section>
-<section id="contact" class="pad"><h2 class="big">Let’s shape what’s next.</h2><p>Residential and commercial interiors</p><p><a id="email"></a> <button id="copy">Copy</button></p><a class="btn wa">Message on WhatsApp ↗</a><p data-s="location"></p><a href="#home">Back to top ↑</a></section>
-</main>
-<div id="page" hidden></div><a class="float wa">WhatsApp</a><dialog id="zoom"><img alt=""></dialog>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="config.js"></script><script src="projects.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Interior Designer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+     <link rel="icon" type="image/png" href="/assets/favicon/Astha Goswami Interior Design Logo.png">
+</head>
+
+<body>
+    <header>
+        <a href="#home" data-s="name"></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="navMenu">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    <main id="main">
+        <section id="home"><video id="hv" autoplay muted loop playsinline></video>
+            <div class="hero">
+                <h1 data-s="name"></h1>
+                <hr>
+                <h2>Interior Designer</h2>
+                <p>Thoughtful spaces. Considered details.</p><a class="btn wa">Chat on WhatsApp ↗</a>
+            </div>
+            <div class="foot"><span>Scroll</span><button id="pause">Pause walkthrough</button><span
+                    data-s="location"></span></div>
+        </section>
+        <div class="marquee words" aria-hidden="true">
+            <div id="words"></div>
+        </div>
+        <section id="work" class="pad">
+            <p class="small" id="count"></p>
+            <h2>Selected work</h2>
+
+            <div id="work-filters">
+                <button class="filter active" data-filter="all">All</button>
+                <button class="filter" data-filter="Residential">Residential</button>
+                <button class="filter" data-filter="Commercial">Commercial</button>
+                <button class="filter" data-filter="Planning">Planning</button>
+                <button class="filter" data-filter="3D Elevation">3D Elevation</button>
+                <button class="filter" data-filter="3D Renders">3D Renders</button>
+            </div>
+
+            <div id="grid"></div>
+        </section>
+        <section id="about" class="pad">
+            <h2 class="big">Behind the spaces</h2>
+            <div class="about"><img id="portrait" alt="">
+                <div>
+                    <p class="lead" data-s="about"></p>
+                    <p data-s="approach"></p>
+                    <ul id="expertise"></ul>
+                    <div id="stats"></div>
+                </div>
+            </div>
+        </section>
+        <section id="experience" class="pad">
+            <h2>Experience</h2>
+            <div id="jobs"></div>
+            <h3>Education</h3>
+            <div id="edu"></div>
+            <h3>Achievements</h3>
+            <div id="awards"></div>
+        </section>
+        <section class="marquee">
+            <p class="small">Software stack</p>
+            <div id="soft"></div>
+        </section>
+        <section id="contact" class="pad">
+            <h2 class="big">Let’s shape what’s next.</h2>
+            <p>Residential and commercial interiors</p>
+            <p><a id="email"></a> <button id="copy">Copy</button></p><a class="btn wa">Message on WhatsApp ↗</a>
+            <p data-s="location"></p><a href="#home">Back to top ↑</a>
+        </section>
+    </main>
+    <div id="page" hidden></div><a class="float wa">WhatsApp</a>
+    <dialog id="zoom"><img alt=""></dialog>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="config.js"></script>
+    <script src="projects.js"></script>
+    <script src="project-assets.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
