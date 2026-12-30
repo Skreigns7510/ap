@@ -1,7 +1,6 @@
 
 const fs = require("fs");
 const path = require("path");
-const { execFileSync } = require("child_process");
 const vm = require("vm");
 
 const root = path.resolve("assets/projects");
@@ -16,19 +15,6 @@ const PROJECTS = sandbox.window.PROJECTS || [];
 const imageExt = [".jpg", ".jpeg", ".png", ".webp", ".avif"];
 const videoExt = [".mp4", ".webm", ".mov", ".m4v"];
 
-function gitTime(file) {
-  try {
-    const relative = path.relative(process.cwd(), file).replace(/\\/g, "/");
-    const result = execFileSync("git", [
-      "log", "--diff-filter=A", "--format=%ct", "--", relative
-    ], { encoding: "utf8" }).trim().split("\n").filter(Boolean);
-
-    if (result.length) return Number(result[result.length - 1]);
-  } catch {}
-
-  return fs.statSync(file).mtimeMs / 1000;
-}
-
 function scan(folder, extensions, recursive = false) {
   if (!fs.existsSync(folder)) return [];
 
@@ -39,21 +25,28 @@ function scan(folder, extensions, recursive = false) {
     const stat = fs.statSync(full);
 
     if (stat.isDirectory()) {
-      if (recursive) result.push(...scan(full, extensions, true));
+      if (recursive) {
+        result.push(...scan(full, extensions, true));
+      }
       continue;
     }
 
     if (extensions.includes(path.extname(name).toLowerCase())) {
-      result.push({
-        path: full.replace(/\\/g, "/").replace(/^.*?(assets\/)/, "assets/"),
-        time: gitTime(full)
-      });
+      result.push(
+        full.replace(/\\/g, "/").replace(/^.*?(assets\/)/, "assets/")
+      );
     }
   }
 
-  return result.sort((a, b) =>
-    a.time - b.time || a.path.localeCompare(b.path)
-  ).map(x => x.path);
+  return result.sort((a, b) => {
+    const nameA = path.basename(a);
+    const nameB = path.basename(b);
+
+    return nameA.localeCompare(nameB, undefined, {
+      numeric: true,
+      sensitivity: "base"
+    });
+  });
 }
 
 const assets = {};
